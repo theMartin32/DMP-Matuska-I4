@@ -1,0 +1,99 @@
+﻿<Window x:Class="I4_Matuska_DMP.UserOsady"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:I4_Matuska_DMP"
+        mc:Ignorable="d"
+        Title=""
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F0F12">
+
+    <Window.Resources>
+        <!-- Barvy -->
+        <SolidColorBrush x:Key="SekundarniPoz" Color="#1A1C22"/>
+        <SolidColorBrush x:Key="VyvisenePoz" Color="#242731"/>
+        <SolidColorBrush x:Key="OhraniceniBorder" Color="#2E323D"/>
+        <SolidColorBrush x:Key="PrimarniText" Color="#F1F1F3"/>
+        <SolidColorBrush x:Key="InfoModra" Color="#3A86FF"/>
+
+        <!-- Stylování tlačítek -->
+            <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!-- Stylování textboxů -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+
+        <!-- Stylování textbloků-->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="30*"/>
+            <ColumnDefinition Width="70*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Levý panel tlačítek -->
+        <StackPanel Grid.Column="0" Background="{StaticResource SekundarniPoz}" Margin="5" VerticalAlignment="Stretch">
+            <Button Name="btnJednotlive" Content="Jednotlivé osady" FontSize="20" Click="btnJednotlive_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button Name="btnOsada10" Content="Osada 10" FontSize="20" Click="btnOsada10_Click"/>
+            <Button Name="btnOsada20" Content="Osada 20" FontSize="20" Click="btnOsada20_Click"/>
+            <Button Name="btnOsada30" Content="Osada 30" FontSize="20" Click="btnOsada30_Click"/>
+            <Button Name="btnOsada40" Content="Osada 40" FontSize="20" Click="btnOsada40_Click"/>
+            <Button Name="btnOsada50" Content="Osada 50" FontSize="20" Click="btnOsada50_Click"/>
+            <Button Name="btnOsada51" Content="Osada 51" FontSize="20" Click="btnOsada51_Click"/>
+            <Button Name="btnOsada52" Content="Osada 52" FontSize="20" Click="btnOsada52_Click"/>
+            <Button Name="btnOsada53" Content="Osada 53" FontSize="20" Click="btnOsada53_Click"/>
+            <Button Name="btnOsada54" Content="Osada 54 A,C a B" FontSize="20" Click="btnOsada54_Click"/>
+            <Button Name="btnOsada60" Content="Osada 60" FontSize="20" Click="btnOsada60_Click"/>
+            <Button Name="btnOsada61" Content="Osada 61" FontSize="20" Click="btnOsada61_Click"/>
+            <Button Name="btnOsada70" Content="Osada 70" FontSize="20" Click="btnOsada70_Click"/>
+        </StackPanel>
+
+        <!-- Pravý obsahový panel -->
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Name="nadpis" FontSize="30" HorizontalAlignment="Center" Margin="0,10"/>
+            <TextBox Name="obsah"
+                     FontSize="20"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Stretch"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Width="auto"
+                     VerticalScrollBarVisibility="Visible"
+                     BorderThickness="0"
+                     Background="{StaticResource VyvisenePoz}"
+                     Foreground="{StaticResource PrimarniText}"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,4 @@
+Pro instalaci .NET 8 je nutno přejít na odkaz: 
+https://dotnet.microsoft.com/en-us/download/dotnet/8.0/runtime
+
+A kliknout na tlačítko Download x64 pod nápisem "Run desktop apps" uprostřed obrazovky.

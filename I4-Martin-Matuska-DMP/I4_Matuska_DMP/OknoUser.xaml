@@ -1,0 +1,119 @@
+﻿<Window x:Class="I4_Matuska_DMP.OknoUser"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:I4_Matuska_DMP"
+        mc:Ignorable="d"
+        Title=""
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F0F12">
+
+    <Window.Resources>
+        <!-- Barvy -->
+        <SolidColorBrush x:Key="SekundarniPoz" Color="#1A1C22"/>
+        <SolidColorBrush x:Key="VyvisenePoz" Color="#242731"/>
+        <SolidColorBrush x:Key="OhraniceniBorder" Color="#2E323D"/>
+        <SolidColorBrush x:Key="PrimarniText" Color="#F1F1F3"/>
+        <SolidColorBrush x:Key="InfoModra" Color="#3A86FF"/>
+
+        <!-- Stylování tlačítek -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Stylování textboxů -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+
+        <!-- Stylování textbloků -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="85*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Horní lišta -->
+        <TextBlock Name="login" Text="Uživatel" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0"/>
+        <TextBlock Name="nadpis" Text="Informační systém zahrádkáří Ostrov" FontSize="30" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <Button Name="btnPlaceni"
+                Content="Výpis placení"
+                FontSize="20"
+                Height="40"
+                Width="150"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Right"
+                Margin="10"
+                Background="{StaticResource InfoModra}"
+                BorderBrush="{StaticResource InfoModra}"
+                Foreground="White"
+                Click="btnPlaceni_Click">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="85*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Levý panel tlačítek -->
+            <StackPanel Grid.Column="0" Background="{StaticResource SekundarniPoz}" Margin="5" VerticalAlignment="Stretch">
+                <Button Name="btnUvod" Content="Úvod" FontSize="20" Height="40" Click="btnUvod_Click" Margin="5"/>
+                <Button Name="btnNajdete" Content="Kdy a kde nás najdete" FontSize="20" Height="40" Click="btnNajdete_Click" Margin="5"/>
+                <Button Name="btnNajemne" Content="Platba nájemného" FontSize="20" Height="40" Click="btnNajemne_Click" Margin="5"/>
+                <Button Name="btnVoda" Content="Platba za vodu" FontSize="20" Height="40" Click="btnVoda_Click" Margin="5"/>
+                <Button Name="btnPrispevky" Content="Příspěvky" FontSize="20" Height="40" Click="btnPrispevky_Click" Margin="5"/>
+                <Button Name="btnPoplatek" Content="Provozní poplatek" FontSize="20" Height="40" Click="btnPoplatek_Click" Margin="5"/>
+                <Button Name="btnZapisne" Content="Zápisné" FontSize="20" Height="40" Click="btnZapisne_Click" Margin="5"/>
+                <Button Name="btnCisloUctu" Content="Číslo účtu ZO" FontSize="20" Height="40" Click="btnCisloUctu_Click" Margin="5"/>
+                <Button Name="btnVybor" Content="Výbor ZO" FontSize="20" Height="40" Click="btnVybor_Click" Margin="5"/>
+                <Button Name="btnKomise" Content="Kontrolní komise ZO" FontSize="20" Height="40" Click="btnKomise_Click" Margin="5"/>
+                <Button Name="btnOsady" Content="Jednotlivé osady" FontSize="20" Height="40" Click="btnOsady_Click" Margin="5"/>
+            </StackPanel>
+
+            <!-- Pravý obsahový panel -->
+            <StackPanel Grid.Column="1" Margin="10">
+                <TextBlock Name="nadpisZmena" FontSize="30" HorizontalAlignment="Center" Margin="0,10"/>
+                <TextBox Name="obsah"
+                         FontSize="20"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Stretch"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         Width="auto"
+                         VerticalScrollBarVisibility="Visible"
+                         BorderThickness="0"
+                         Background="{StaticResource VyvisenePoz}"
+                         Foreground="{StaticResource PrimarniText}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

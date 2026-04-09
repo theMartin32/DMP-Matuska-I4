@@ -1,0 +1,2 @@
+Pro spuštění aplikace se všemi balíčky (kromě .NET 8, na který je odkaz v souboru "Instalace NET8") je:
+I4_Matuska_DMP\bin\Release\net8.0-windows\I4_Matuska_DMP

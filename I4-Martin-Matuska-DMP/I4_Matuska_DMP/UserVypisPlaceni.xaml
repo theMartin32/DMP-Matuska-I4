@@ -1,0 +1,69 @@
+﻿<Window x:Class="I4_Matuska_DMP.UserVypisPlaceni"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:I4_Matuska_DMP"
+        mc:Ignorable="d"
+        Title=""
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F0F12">
+
+    <Window.Resources>
+        <!-- Barvy -->
+        <SolidColorBrush x:Key="SekundarniPoz" Color="#1A1C22"/>
+        <SolidColorBrush x:Key="VyvisenePoz" Color="#242731"/>
+        <SolidColorBrush x:Key="OhraniceniBorder" Color="#2E323D"/>
+        <SolidColorBrush x:Key="PrimarniText" Color="#F1F1F3"/>
+        <SolidColorBrush x:Key="InfoModra" Color="#3A86FF"/>
+
+        <!-- Stylování datagridu -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="RowBackground" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="RowHeight" Value="35"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="Background" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource InfoModra}"/>
+                    <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <DataGrid Name="dgData"
+          AutoGenerateColumns="True"
+          IsReadOnly="True"
+          HorizontalScrollBarVisibility="Visible"
+          VerticalScrollBarVisibility="Auto"
+          ColumnWidth="SizeToHeader" AutoGeneratingColumn="dgData_AutoGeneratingColumn" />
+    </Grid>
+</Window>

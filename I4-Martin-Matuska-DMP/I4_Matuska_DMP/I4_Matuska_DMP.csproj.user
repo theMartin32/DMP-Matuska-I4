@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_LastSelectedProfileId>C:\Škola\DMP-odevzdani\I4_Matuska_DMP\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Update="App.xaml">
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="AdminArchivVody.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminNajemci.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminOsada.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminPodnajemci.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminPridatUzivatele.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminUcet.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminUsek.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminUsekar.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminVyber.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminVyuctovani.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AdminZahrady.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="OknoAdmin.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="OknoHost.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="OknoUser.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UserOsady.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="UserVypisPlaceni.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="AdminArchivVody.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminNajemci.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminOsada.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminPodnajemci.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminPridatUzivatele.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminUcet.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminUsek.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminUsekar.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminVyber.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminVyuctovani.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="AdminZahrady.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="OknoAdmin.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="OknoHost.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="OknoUser.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="UserOsady.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="UserVypisPlaceni.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>

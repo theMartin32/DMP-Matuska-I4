@@ -1,0 +1,7 @@
+Přihlašovací údaje (první zápis je uživatelské jméno a druhý je heslo)
+
+Uživatel pro zahradu s číslem 2
+2 -> Llt6u473
+
+Administrátorský účet určený pro úpravu dat
+test -> 97zgR50a

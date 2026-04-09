@@ -1,0 +1,234 @@
+﻿<Window x:Class="I4_Matuska_DMP.AdminArchivVody"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:I4_Matuska_DMP"
+        mc:Ignorable="d"
+        Title=""
+        WindowState="Maximized"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F0F12">
+
+    <Window.Resources>
+        <!-- Barvy -->
+        <SolidColorBrush x:Key="SekundarniPoz" Color="#1A1C22"/>
+        <SolidColorBrush x:Key="VyvisenePoz" Color="#242731"/>
+        <SolidColorBrush x:Key="OhraniceniBorder" Color="#2E323D"/>
+        <SolidColorBrush x:Key="PrimarniText" Color="#F1F1F3"/>
+        <SolidColorBrush x:Key="InfoModra" Color="#3A86FF"/>
+
+        <!-- Stylování tlačítek -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Stylování textboxů -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+
+        <!-- Stylování comboboxů -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="6"/>
+        </Style>
+
+        <!-- Stylování datagridu -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="RowBackground" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="AlternatingRowBackground" Value="{StaticResource VyvisenePoz}"/>
+            <Setter Property="RowHeight" Value="35"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="Background" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource InfoModra}"/>
+                    <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource SekundarniPoz}"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OhraniceniBorder}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+
+        <!-- Stylování textbloků -->
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource PrimarniText}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="70*"/>
+            <RowDefinition Height="15*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Střed -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50*"/>
+                <ColumnDefinition Width="50*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Levý panel -->
+            <StackPanel Grid.Column="0"
+                        Background="{StaticResource SekundarniPoz}"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Margin="20">
+
+                <ComboBox Name="cbVyber"
+                          FontSize="20"
+                          MinWidth="220"
+                          Margin="0,0,0,15"
+                          SelectionChanged="cbVyber_SelectionChanged"/>
+
+                <DataGrid Name="dgData"
+                          AutoGenerateColumns="True"
+                          Margin="20"
+                          MinWidth="500"
+                          MinHeight="350"
+                          IsReadOnly="True"
+                          HorizontalScrollBarVisibility="Visible" AutoGeneratingColumn="dgData_AutoGeneratingColumn"
+                          />
+            </StackPanel>
+
+            <!-- Pravý panel -->
+            <StackPanel Grid.Column="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
+
+                <TextBlock Name="tbArchivovaPopis"
+                           Text="Zadejte rok"
+                           FontSize="20"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+
+                <TextBox Name="tbArchivovat"
+                         FontSize="20"
+                         Width="200"
+                         Height="40"
+                         HorizontalAlignment="Center"
+                         Margin="0,0,0,20"/>
+
+                <Button Name="btnArchivovat"
+                        Content="Archivovat tabulku"
+                        Width="220"
+                        Click="btnArchivovat_Click"
+                        Background="{StaticResource InfoModra}"
+                        BorderBrush="{StaticResource InfoModra}"
+                        Foreground="White"
+                        Margin="0,0,0,15">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Name="btnPreklopitData"
+                        Content="Překlopit data"
+                        Width="220"
+                        Click="btnPreklopitData_Click"
+                        Background="{StaticResource InfoModra}"
+                        BorderBrush="{StaticResource InfoModra}"
+                        Foreground="White">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Spodní tlačítko -->
+        <Button Grid.Row="2"
+                Name="btnZpet"
+                Content="Zpět"
+                Width="120"
+                Height="40"
+                FontSize="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Click="btnZpet_Click_1"
+                Background="{StaticResource InfoModra}"
+                BorderBrush="{StaticResource InfoModra}"
+                Foreground="White" Cursor="Hand">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <!-- Horní texty -->
+        <TextBlock Name="tbLogin"
+                   Text="Admin"
+                   FontSize="12"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Margin="10"/>
+
+        <TextBlock Name="tbHlavniText"
+                   Text="Archiv vody a překlopení dat"
+                   FontSize="30"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+    </Grid>
+</Window>
